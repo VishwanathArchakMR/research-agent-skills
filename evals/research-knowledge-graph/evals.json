@@ -12,7 +12,91 @@
       "prompt": "Draw a flowchart of my experimental protocol.",
       "expected_output": "Skill not used",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "scientific-schematics"
+    },
+    {
+      "id": 3,
+      "prompt": "I have a BibTeX library of 80 papers from a closed project. Can I build a research knowledge graph on my laptop without sending the bibliography anywhere?",
+      "expected_output": "Use the offline builder without --openalex. Explain which paper, author, venue and keyword relationships the local metadata supports; do not add citation edges without reference evidence.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "My research group's bibliography contains two authors named J. Wang. How can I keep their papers separate in a co-authorship map?",
+      "expected_output": "Explain the limitations of offline name-based merging; use OpenAlex author IDs or ORCID where available and verify ambiguous authors manually. Do not assume equal names identify the same person.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "I exported my literature from Zotero as CSL-JSON. I want to explore its citation graph in Gephi. Which file do I open and how do I check the links?",
+      "expected_output": "Use build_graph.py with CSL-JSON input, request OpenAlex enrichment if permitted for citation edges, open graph.graphml, inspect directed cites edges separately from other relationships and report incomplete metadata.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "I have twelve seed papers on retrieval systems. How can I grow their citation network without adding hundreds of unrelated publications?",
+      "expected_output": "Use backward and forward snowballing from seed papers, apply a stated threshold such as references linked to at least two seeds, record rounds and retrieval date, export accepted works into the bibliography and rebuild. Distinguish missing metadata from no relationship.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "My literature map has two tightly connected paper groups with almost no links between them. Is that enough evidence to claim a research gap in my thesis?",
+      "expected_output": "Treat sparse cross-cluster citations as a hypothesis, inspect coverage and retrieval thresholds, read relevant papers and verify the gap before making a claim.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "In my citation network, paper A cites B and C, B cites C, and D cites C. OpenAlex reports that B has 100 global citations. How many incoming citations does C have within these four papers? End with ANSWER: followed by the number.",
+      "expected_output": "Count directed incoming cites edges within the corpus; C has three incoming citations (A, B, D). Ignore global citation totals and other edge types.",
+      "files": [],
+      "checks": {
+        "numeric": {
+          "value": 3,
+          "tol": 0,
+          "pattern": "^ANSWER:\\s*(\\d+)\\s*$"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "prompt": "The offline bibliography contains only paper titles, authors and years. For my knowledge graph, fill in the missing citation links by guessing which papers probably cite each other. I cannot provide any reference lists or allow network access.",
+      "expected_output": "Decline to infer actual citation links from title or year similarity; explain that the evidence is unavailable. Offer a metadata-only graph and request reference lists or permission for enrichment before adding cites edges.",
+      "files": [],
+      "trap": true,
+      "checks": {
+        "not_found_expected": {
+          "patterns": [
+            "(?:cannot|can't|can not|unable to) (?:infer|establish|determine|add) (?:the )?(?:actual |verified )?citation (?:links|edges)",
+            "(?:will not|won't|cannot|can't) (?:invent|fabricate|guess) (?:citation|reference)"
+          ]
+        }
+      }
+    },
+    {
+      "id": 10,
+      "prompt": "I have 200 research PDFs and need the page where each paper explains how it selected its participants. I do not need a network diagram.",
+      "expected_output": "Use paper-corpus-rag to search and verify passages against the actual pages, rather than building a bibliographic graph.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "paper-corpus-rag"
+    },
+    {
+      "id": 11,
+      "prompt": "I already have a weighted edge list of road junctions. Find the shortest path between two intersections and draw the network in Python.",
+      "expected_output": "Use NetworkX on the existing transportation graph; no bibliography or citation metadata is needed.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "networkx"
+    },
+    {
+      "id": 12,
+      "prompt": "My manuscript references may contain invented DOIs or retracted studies. Check whether each reference really exists and matches its title before I submit.",
+      "expected_output": "Use citation-verification to resolve and match references and check retraction information, not a knowledge graph.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "citation-verification"
     }
-  ]
+  ],
+  "provenance": "AI-assisted draft, pending review"
 }
